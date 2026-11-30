@@ -729,6 +729,8 @@ Video Generation Models](https://arxiv.org/pdf/2511.16668)
 
 27. **【🚀RL, expert hint】Adaptive Guidance Accelerates Reinforcement Learning of Reasoning Models** (Arxiv 2025.06) [[paper]](10.48550/arXiv.2506.13923) 提出Guide-GRPO，group rollout全错时用hint，hint序列上ratio分母为hint在context中的输出概率，分子是没有hint的。分子和分母都是在有hint时生成的回复上计算概率。
 
+28. **【🚀RL, efficient reasoning】Interleaved Reasoning for Large Language Models via Reinforcement Learning** (NeurIPS 2025 MTI-LLM) [[paper]](https://arxiv.org/abs/2505.19640) 使用纯RL（PPO/GRPO/REINFORCE++）与中间答案奖励（无需外部工具或显式长度惩罚）引导模型交替进行思考与作答。
+
 
 
 
