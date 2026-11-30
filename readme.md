@@ -264,6 +264,7 @@ cd /kling_test/gen4/shiyang06/Project/Kling-VL-8B/codes/training/RL/klingmm_verl
 6. **【🔧SFT+🚀RL】Agent Explorative Policy Optimization for Multimodal Agentic Reasoning** [[paper]](http://arxiv.org/abs/2605.28774) (Arxiv 2026.05) 一些motivation观察：①tool-RL时tool group很容易全错；②在tool节点进行多次sample，很容易采样出多样性很高的结果。由此提出AXPO在tool call节点进行resample以提高tool多样性和成功率来解决tool rollout全错的问题
 7. **【🔧SFT+🚀RL】Thinking with Imagination: Agentic Visual Spatial Reasoning with World Simulators** (Arxiv 2026.06) [[paper]](https://arxiv.org/pdf/2606.06476v1) RL训一个vlm作为policy，用一个Bagel当world simulator（SFT训）。
 8. **【🔧SFT+🚀RL】TACO: Tool-Augmented Credit Optimization for Agentic Tool Use** (Arxiv 2026.06) [[paper]](https://arxiv.org/pdf/2606.30251#page=7.78) think with images新SOTA。做法是强制prefill进行纯文本推理，根据tool是否有增益来给adaptive reward。
+9. **【🔧SFT+🚀RL】LensVLM: Selective Context Expansion for Compressed Visual Representation of Text** (NeurIPS 2026, Arxiv 2026.05) [[paper]](https://arxiv.org/abs/2605.07019) [[code]](https://github.com/apple-aiml-research/ml-lensvlm) Inference framework and SFT+DAPO post-training recipe on Qwen3.5-9B-Base enabling VLMs to scan resolution-compressed rendered text images and selectively expand relevant pages via learned tools.
 
 #### 2025
 
