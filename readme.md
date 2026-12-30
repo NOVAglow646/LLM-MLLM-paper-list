@@ -675,6 +675,7 @@ Video Generation Models](https://arxiv.org/pdf/2511.16668)
 1. **SRFT: A SINGLE-STAGE METHOD WITH SUPERVISED AND REINFORCEMENT FINE-TUNING FOR REASONING** (ICLR 2026) [[paper]](https://openreview.net/pdf?id=n6E0r6kQWQ) 实验上发现先RL再SFT性能会崩，性能突降伴随熵陡增；提出将SFT loss 和 RL loss混合，进行单阶段训练：SFT loss（减少高熵数据的weight以防止off-policy导致的性能崩塌） + 将SFT数据混入RL rollout数据算adv + RL loss（增加高熵rollout的weight以防止策略坍缩）。qwen2.5-7b性能可以显著超过SFT+RL
 1. **Learning to Hint for Reinforcement Learning** (Arxiv 2026.04) [[paper]](http://arxiv.org/abs/2604.00698) 提出HiLL，针对hint的改进：① hint的产生是基于错误轨迹的，这样可以针对性产生 ②提出了一个指标hint reliance来衡量改对的轨迹有多大程度依赖于hint，reliance越低说明成功轨迹越容易迁移到测试时的no-hint场景，以此来给容易迁移的训练样本更高的权重
 1. **Zone of Proximal Policy Optimization: Teacher in Prompts, Not Gradients** (Arxiv 2026.06) [[paper]](https://arxiv.org/pdf/2606.18216) 挑难题，rollout时候在prompt里加入两类context：第一类是一个teacher的正确回复+policy的错误轨迹（但不说哪个对哪个错）；另一类是一堆policy的错误轨迹，并注明这都是错的，来在难题上采样出更好的轨迹
+1. **Tail-Likelihood Reinforcement Learning** (Arxiv 2026.09) [[paper]](https://arxiv.org/abs/2609.02987) [[code]](https://github.com/Zanette-Labs/TailRL) 提出TailRL，针对连续/可验证reward，不优化平均reward，而是最大化随机reward阈值下的log尾概率 $\mathbb{E}_{\tau}[\log P(r>\tau)]$ 。梯度可以看作Best-of-k梯度按1/k加权的混合，训练目标是reward分布的上尾（pass@k / best-of-N），而不是均值。只需替换GRPO/RLOO的advantage，无需critic，也没有新超参；二值reward下退化为MaxRL。实验包括目标定位、迷宫、GUI grounding（Qwen2.5-VL-3B/7B，ScreenSpot-Pro，用少128x/256x的推理采样达到RLOO的最佳pass@k）和用gem5计时的C++代码优化（PIE，Qwen3-1.7B，避免了直接复制输入代码的shortcut）。
 
 ### 2025
 
